@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Поиск — Bookshelf</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header class="site-header">
+        <a href="discover.html" class="logo">Bookshelf</a>
+        <nav>
+            <a href="search.html" class="nav-link">Поиск</a>
+            <a href="shelf.html" class="nav-link">Полка</a>
+            <a href="profile.html" class="nav-link">Профиль</a>
+            <button id="logout-btn" class="btn-ghost">Выйти</button>
+        </nav>
+    </header>
+
+    <main class="search-page">
+        <div class="search-wrapper">
+            <form id="search-form" class="search-bar">
+                <input
+                    type="search"
+                    id="search-input"
+                    placeholder="Введите название или автора..."
+                    autocomplete="off"
+                >
+                <button type="submit" class="btn-primary">Найти</button>
+            </form>
+            <div id="search-history" class="search-history hidden"></div>
+        </div>
+
+        <p class="search-hint" id="hint">Начните вводить название книги</p>
+        <p class="error-message hidden" id="error-msg"></p>
+
+        <div class="books-grid" id="books-grid"></div>
+    </main>
+
+    <footer class="site-footer">
+        <span class="footer-logo">Bookshelf <span class="footer-deco"><span class="deco-char" style="--d:0s">.</span><span class="deco-char" style="--d:0.2s">𖥔</span><span class="deco-char" style="--d:0.4s">݁</span><span class="deco-char" style="--d:0.6s">˖</span><span class="deco-char" style="--d:0.8s">ᯓ</span><span class="deco-char" style="--d:1s">★</span></span></span>
+        <span class="footer-meta">
+            made with ♥ by <a href="https://github.com/nnivis" target="_blank" rel="noopener">@nnivis</a>
+            <span class="footer-dot">·</span>
+            <a href="https://github.com/nnivis" target="_blank" rel="noopener">github</a>
+            <span class="footer-dot">·</span>
+            © 2026
+        </span>
+    </footer>
+
+    <script type="module" src="js/search.js"></script>
+</body>
+</html>

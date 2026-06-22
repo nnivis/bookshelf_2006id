@@ -9,5 +9,7 @@ public record BookDto(
     int? Year,
     string Genres,
     bool IsCustom,
-    string? OpenLibraryKey
+    string? OpenLibraryKey,
+    double? AverageRating,
+    int RatingsCount
 );

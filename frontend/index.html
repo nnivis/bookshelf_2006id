@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bookshelf</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="landing-body">
+
+    <header class="site-header">
+        <span class="logo">Bookshelf</span>
+        <nav>
+            <a href="login.html" class="nav-link">Войти</a>
+            <a href="register.html" class="btn-primary" style="padding:8px 20px">Регистрация</a>
+        </nav>
+    </header>
+
+    <main class="landing-page">
+
+        <!-- Декоративные символы -->
+        <div class="landing-symbols" aria-hidden="true">
+            <span class="ls" style="--x:8%;--y:20%;--s:2.2rem;--d:0s;--dur:6s">✦</span>
+            <span class="ls" style="--x:90%;--y:15%;--s:1.4rem;--d:1.2s;--dur:7s">⏾</span>
+            <span class="ls" style="--x:75%;--y:70%;--s:1.8rem;--d:0.4s;--dur:5s">★</span>
+            <span class="ls" style="--x:15%;--y:75%;--s:1.2rem;--d:2s;--dur:8s">ᯓ</span>
+            <span class="ls" style="--x:50%;--y:10%;--s:1rem;--d:0.8s;--dur:6.5s">𖥔</span>
+            <span class="ls" style="--x:30%;--y:85%;--s:1.6rem;--d:1.6s;--dur:7.5s">☁︎</span>
+            <span class="ls" style="--x:85%;--y:45%;--s:1.1rem;--d:0.2s;--dur:5.5s">✴︎</span>
+            <span class="ls" style="--x:5%;--y:50%;--s:0.9rem;--d:2.4s;--dur:9s">˖</span>
+            <span class="ls" style="--x:60%;--y:88%;--s:1.3rem;--d:1s;--dur:6s">✦</span>
+            <span class="ls" style="--x:42%;--y:30%;--s:0.8rem;--d:3s;--dur:7s">★</span>
+            <span class="ls" style="--x:95%;--y:80%;--s:1.5rem;--d:0.6s;--dur:8s">⏾</span>
+            <span class="ls" style="--x:22%;--y:40%;--s:1rem;--d:1.8s;--dur:5.5s">𖥔</span>
+        </div>
+
+        <div class="landing-hero">
+            <p class="landing-eyebrow">.𖥔 ݁ ˖ ᯓ★</p>
+            <h1 class="landing-title">Bookshelf</h1>
+            <p class="landing-tagline">Твоя личная книжная полка</p>
+            <p class="landing-desc">
+                Отслеживай прочитанные книги, пиши рецензии,<br>
+                открывай новое — всё в одном месте
+            </p>
+            <div class="landing-cta">
+                <a href="register.html" class="btn-primary landing-btn">Начать</a>
+                <a href="login.html" class="btn-ghost landing-btn">Войти</a>
+            </div>
+        </div>
+
+        <div class="landing-features">
+            <div class="feature-card">
+                <span class="feature-icon">✦</span>
+                <h3>Полка</h3>
+                <p>Отмечай что читаешь, что прочитал, что в планах. Ставь оценки.</p>
+            </div>
+            <div class="feature-card">
+                <span class="feature-icon">☁︎</span>
+                <h3>Рецензии</h3>
+                <p>Пиши отзывы на книги и читай что думают другие.</p>
+            </div>
+            <div class="feature-card">
+                <span class="feature-icon">ᯓ</span>
+                <h3>Открытия</h3>
+                <p>Смотри что читают другие, находи новые книги по рейтингу.</p>
+            </div>
+        </div>
+
+    </main>
+
+    <footer class="site-footer">
+        <span class="footer-logo">Bookshelf <span class="footer-deco"><span class="deco-char" style="--d:0s">.</span><span class="deco-char" style="--d:0.2s">𖥔</span><span class="deco-char" style="--d:0.4s">݁</span><span class="deco-char" style="--d:0.6s">˖</span><span class="deco-char" style="--d:0.8s">ᯓ</span><span class="deco-char" style="--d:1s">★</span></span></span>
+        <span class="footer-meta">
+            made with ♥ by <a href="https://github.com/nnivis" target="_blank" rel="noopener">@nnivis</a>
+            <span class="footer-dot">·</span>
+            <a href="https://github.com/nnivis" target="_blank" rel="noopener">github</a>
+            <span class="footer-dot">·</span>
+            © 2026
+        </span>
+    </footer>
+
+    <script type="module">
+        import { auth } from './js/api.js';
+        if (auth.isLoggedIn()) window.location.href = 'discover.html';
+    </script>
+</body>
+</html>

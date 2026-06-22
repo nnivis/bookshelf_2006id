@@ -2,111 +2,115 @@
 
 ## Стек
 - **Backend:** ASP.NET Core 10, EF Core 10, PostgreSQL 18
-- **Frontend:** Vanilla JS + HTML + CSS + Three.js
+- **Frontend:** Vanilla JS + HTML + CSS + Three.js (3D полка)
 - **Auth:** JWT (Access 15 мин + Refresh 7 дней)
 - **External API:** Open Library
+- **Шрифты:** Sexsmith, Exposure C Two, Drowner, Inter
 - **Deploy:** Railway (backend) + GitHub Pages (frontend)
 
 ## Архитектура (backend)
 ```
-Domain/         ← сущности (User, Book, UserBook, Review, RefreshToken, UserBookStatus)
+Domain/         ← User, Book, UserBook, Review, RefreshToken, UserBookStatus
 Application/
-  DTOs/         ← Auth, Books, Shelf, Reviews
-  Services/     ← сервисы + интерфейсы
+  DTOs/         ← Auth, Books, Shelf, Reviews, Users
+  Services/     ← IJwtService, IAuthService, IBookService, IShelfService,
+                   IReviewService, IUserService
 Infrastructure/
-  Persistence/  ← AppDbContext, миграции, репозитории
+  Persistence/  ← AppDbContext, миграции
   ExternalApis/ ← OpenLibraryService
 Presentation/
-  Controllers/  ← Auth, Books, Shelf, Reviews, Users
+  Controllers/  ← Auth, Books, Shelf, Reviews, Users, Settings, Discover
   Middleware/   ← ExceptionMiddleware
 ```
 
 ---
 
 ## Фаза 0 — Окружение ✅
-- [x] .NET SDK 10.0.202
-- [x] PostgreSQL 18 (локально)
-- [x] dotnet-ef 10.0.9
-- [x] База данных `bookshelf` создана в pgAdmin
-- [x] Проект `dotnet new webapi -n Bookshelf.API`
-- [x] Пакеты: Npgsql.EF, EF.Tools, BCrypt.Net-Next, JwtBearer
 
 ---
 
-## Фаза 1 — Backend
+## Фаза 1 — Backend ✅
 
-### Дни 1–2: Модели и БД ✅
-- [x] Domain сущности: User, Book, UserBook, Review, RefreshToken, UserBookStatus
-- [x] DTOs: Auth, Books, Shelf, Reviews
-- [x] AppDbContext (Infrastructure/Persistence/)
-- [x] Fluent API конфигурация (уникальные индексы, FK)
-- [x] appsettings.json — строка подключения к PostgreSQL
-- [x] Первая миграция + database update
-- [x] Program.cs — подключить EF Core, JWT, CORS
-
-### Дни 3–4: Авторизация ✅
-- [x] IJwtService + JwtService (Application/Services/)
-- [x] IAuthService + AuthService
-- [x] AuthController (Presentation/Controllers/)
-- [x] Чекпоинт: Postman — register → login → получить токены
-
-### Дни 5–6: Open Library + книги ✅
-- [x] IOpenLibraryService + OpenLibraryService (Infrastructure/ExternalApis/)
-- [x] IBookService + BookService (Application/Services/)
-- [x] BooksController
-- [x] Чекпоинт: поиск книги → данные кэшируются в БД
-
-### Дни 7–8: Полка + Рецензии ✅
-- [x] IShelfService + ShelfService
-- [x] IReviewService + ReviewService
-- [x] ShelfController, ReviewsController
-- [ ] Загрузка обложки в wwwroot/uploads/ (отложено на дни 9–10)
-
-### Дни 9–10: Профиль + Финализация ✅
-- [x] UsersController (профиль + статистика)
-- [x] ExceptionMiddleware
-- [x] CORS настройка
-- [x] Полный прогон всех эндпоинтов через Swagger (Scalar)
-- [x] JsonStringEnumConverter (enum как строки в JSON)
-- [x] Scalar UI — http://localhost:5152/scalar
+Все 15+ эндпоинтов реализованы и протестированы.
 
 ---
 
-## Фаза 2 — Frontend базовый
+## Фаза 2 — Frontend ✅
 
-### Дни 1–2: api.js
-- [ ] fetch-обёртки get/post/put/delete с JWT
-- [ ] Автообновление токена при 401
+### Страницы
+- [x] `index.html` — лендинг для незалогиненных (анимированные символы, hero, features)
+- [x] `login.html` + `register.html` — авторизация
+- [x] `search.html` — поиск книг + история запросов + сохранение состояния
+- [x] `book.html` — страница книги (полка, рейтинг, рецензии)
+- [x] `profile.html` — профиль (свой + чужой через ?user=)
+- [x] `settings.html` — настройки профиля
+- [x] `discover.html` — главная: лучшие книги, читают сейчас, последние рецензии
 
-### Дни 3–4: Auth + Поиск
-- [ ] login.html, register.html
-- [ ] search.html — карточки книг
+### JS модули
+- [x] `api.js` — fetch + JWT auto-refresh + saveTokens + getCurrentUsername + fadeInImages
+- [x] `auth.js` — login / register
+- [x] `search.js` — поиск, история (localStorage), сохранение состояния (sessionStorage)
+- [x] `book.js` — страница книги, полка, рецензии, средняя оценка
+- [x] `profile.js` — профиль (свой/чужой), bfcache refresh
+- [x] `settings.js` — аватар (upload + drag-to-crop), имя, пароль, bio, приватность
+- [x] `discover.js` — дискавери-страница
+- [x] `avatar.js` — детерминированный аватар (символ + градиент по username)
 
-### Дни 5–6: Книга + Профиль
-- [ ] book.html — обложка, статус, рецензии
-- [ ] profile.html — аватар, статистика, лента
-
-### День 7: CSS
-- [ ] Тёмная тема, палитра, типографика (Playfair Display + Inter)
+### CSS / Дизайн
+- [x] Dark grain aesthetic (#0a0a0a + SVG noise)
+- [x] Holographic gradient на логотипе и title
+- [x] Shimmer skeleton для загрузки
+- [x] Fade-in для обложек книг
+- [x] Анимированные символы на лендинге (.𖥔 ✦ ᯓ ★)
+- [x] Sexsmith / Exposure / Drowner / Inter типографика
 
 ---
 
-## Фаза 3 — Three.js 3D полка
+## Фаза 2.5 — Расширения backend ✅
 
-### Дни 1–2: Базовая сцена
-- [ ] Рендерер, камера, освещение
-- [ ] Геометрия полки
+### Новые поля / миграции
+- [x] `User.Bio` — биография
+- [x] `User.IsProfilePublic` — видимость профиля
 
-### Дни 3–4: Текстуры + Hover
-- [ ] Загрузка обложек через TextureLoader
-- [ ] Raycaster — поворот и выдвижение книги при наведении
+### Новые эндпоинты
+| Метод | Путь | Описание |
+|-------|------|----------|
+| PUT | /api/settings/username | Смена имени + новые токены |
+| PUT | /api/settings/password | Смена пароля (bcrypt) |
+| PUT | /api/settings/profile | Аватар URL + bio |
+| POST | /api/settings/avatar/upload | Загрузка файла аватара |
+| PUT | /api/settings/privacy | Тоггл IsProfilePublic |
+| POST | /api/settings/logout-all | Выйти со всех устройств |
+| DELETE | /api/settings/account | Удалить аккаунт |
+| GET | /api/discover | Лучшие / читают / рецензии |
 
-### Дни 5–6: Листание
-- [ ] Кнопки ← → с lerp-анимацией
+### Улучшения
+- [x] `BookDto` — `AverageRating` + `RatingsCount`
+- [x] `ReviewDto` — `IsProfilePublic`
+- [x] `UserProfileDto` — `Bio` + `IsProfilePublic`
+- [x] OpenLibrary поиск — фильтрация фанфиков (cover + author + edition_count + subjects)
+- [x] Байесовский рейтинг в Discover (`score = (n*R + k*C) / (n+k)`)
+- [x] `wwwroot/avatars/` — загрузка аватаров на сервер
 
-### День 7: Интеграция
-- [ ] Загрузка реальных книг из API
-- [ ] Клик → переход на страницу книги
+---
+
+## Фаза 3 — Three.js 3D полка ✅
+
+- [x] `shelf.html` + `js/shelf.js` — отдельная страница полки
+- [x] WebGLRenderer, PerspectiveCamera, AmbientLight + DirectionalLight
+- [x] 3 полки (ЧИТАЮ / ПРОЧИТАЛ / ХОЧУ ПРОЧИТАТЬ) с планками и боковинами
+- [x] Книги — BoxGeometry, обложка на +Z грани, корешок с градиентом и шрифтом Sexsmith
+- [x] Текстуры: Open Library `-L.jpg`, анизотропная фильтрация
+- [x] Raycaster — hover: книга выдвигается вперёд + tilt по позиции мыши
+- [x] Голографический shimmer overlay при наведении (AdditiveBlending)
+- [x] Клик → переход на `book.html`
+- [x] HTML лейблы с количеством книг на каждой полке
+- [x] Ссылка "Полка" в навигации всех страниц
+
+### Планируется (backlog полки)
+- [ ] Стикеры — draggable поверх canvas (drag + localStorage)
+- [ ] Кастомизация темы полки (цвет фона, тема)
+- [ ] Декор между книгами
 
 ---
 
@@ -119,34 +123,49 @@ Presentation/
 
 ---
 
-## API эндпоинты
+## Запланировано (backlog)
 
-| Метод | Путь | Сервис | Статус |
-|-------|------|--------|--------|
-| POST | /api/auth/register | AuthService | ✅ |
-| POST | /api/auth/login | AuthService | ✅ |
-| POST | /api/auth/refresh | AuthService | ✅ |
-| POST | /api/auth/logout | AuthService | ✅ |
-| GET | /api/books/search | BookService | ✅ |
-| GET | /api/books/{id} | BookService | ✅ |
-| GET | /api/books/{id}/reviews | ReviewService | ✅ |
-| POST | /api/books/custom | BookService | ✅ |
-| PUT | /api/books/custom/{id} | BookService | ✅ |
-| DELETE | /api/books/custom/{id} | BookService | ✅ |
-| GET | /api/shelf | ShelfService | ✅ |
-| POST | /api/shelf | ShelfService | ✅ |
-| PUT | /api/shelf/{id} | ShelfService | ✅ |
-| DELETE | /api/shelf/{id} | ShelfService | ✅ |
-| POST | /api/reviews | ReviewService | ✅ |
-| PUT | /api/reviews/{id} | ReviewService | ✅ |
-| DELETE | /api/reviews/{id} | ReviewService | ✅ |
-| GET | /api/users/{username} | UsersController | ✅ |
-| GET | /api/users/{username}/reviews | ReviewService | ✅ |
-| PUT | /api/profile | UsersController | ✅ |
+- [ ] Стикеры — draggable книжные стикеры на страницах (drag + localStorage позиции)
+- [ ] Discover — публичные профили пользователей (поиск по username)
+- [ ] Сортировка в поиске Open Library по языку
+
+---
+
+## API эндпоинты (полный список)
+
+| Метод | Путь | Статус |
+|-------|------|--------|
+| POST | /api/auth/register | ✅ |
+| POST | /api/auth/login | ✅ |
+| POST | /api/auth/refresh | ✅ |
+| POST | /api/auth/logout | ✅ |
+| GET | /api/books/search | ✅ |
+| GET | /api/books/{id} | ✅ |
+| GET | /api/books/{id}/reviews | ✅ |
+| POST | /api/books/custom | ✅ |
+| PUT | /api/books/custom/{id} | ✅ |
+| DELETE | /api/books/custom/{id} | ✅ |
+| GET | /api/shelf | ✅ |
+| POST | /api/shelf | ✅ |
+| PUT | /api/shelf/{id} | ✅ |
+| DELETE | /api/shelf/{id} | ✅ |
+| POST | /api/reviews | ✅ |
+| PUT | /api/reviews/{id} | ✅ |
+| DELETE | /api/reviews/{id} | ✅ |
+| GET | /api/users/{username} | ✅ |
+| GET | /api/users/{username}/reviews | ✅ |
+| PUT | /api/settings/username | ✅ |
+| PUT | /api/settings/password | ✅ |
+| PUT | /api/settings/profile | ✅ |
+| POST | /api/settings/avatar/upload | ✅ |
+| PUT | /api/settings/privacy | ✅ |
+| POST | /api/settings/logout-all | ✅ |
+| DELETE | /api/settings/account | ✅ |
+| GET | /api/discover | ✅ |
 
 ---
 
 ## Текущий статус
-**Фаза:** 2 — Frontend базовый  
-**Текущий шаг:** api.js — fetch-обёртки с JWT  
-**Следующий шаг:** api.js → login.html / register.html → search.html
+**Фаза:** 4 — Деплой  
+**Что готово:** Фаза 1 (backend) + Фаза 2 (frontend) + Фаза 3 (3D полка) + все расширения  
+**Следующий шаг:** Деплой на Railway + GitHub Pages, или стикеры

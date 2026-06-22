@@ -13,11 +13,18 @@ public class OpenLibraryService : IOpenLibraryService
         _http = http;
     }
 
+    private static readonly HashSet<string> FanficSubjects = new(StringComparer.OrdinalIgnoreCase)
+    {
+        "fan fiction", "fanfiction", "fan works", "fan-fiction", "fanfic", "amateur fiction"
+    };
+
     public async Task<List<BookSearchResultDto>> SearchAsync(string query, CancellationToken ct = default)
     {
-        var url = $"search.json?q={Uri.EscapeDataString(query)}&limit=10&fields=key,title,author_name,cover_i,first_publish_year";
-        var response = await _http.GetAsync(url, ct);
+        // Берём 30 чтобы после фильтрации осталось достаточно результатов
+        var url = $"search.json?q={Uri.EscapeDataString(query)}&limit=30" +
+                  $"&fields=key,title,author_name,cover_i,first_publish_year,edition_count,subject";
 
+        var response = await _http.GetAsync(url, ct);
         if (!response.IsSuccessStatusCode)
             return [];
 
@@ -25,22 +32,31 @@ public class OpenLibraryService : IOpenLibraryService
         if (result is null)
             return [];
 
-        return result.Docs.Select(doc =>
-        {
-            var shortKey = doc.Key.Replace("/works/", "");
-            var coverUrl = doc.CoverId is > 0
-                ? $"https://covers.openlibrary.org/b/id/{doc.CoverId}-M.jpg"
-                : null;
+        return result.Docs
+            .Where(doc =>
+                doc.CoverId is > 0 &&                          // есть обложка
+                doc.AuthorName is { Count: > 0 } &&            // есть автор
+                (doc.EditionCount ?? 0) >= 2 &&                // реальная книга — несколько изданий
+                !HasFanficSubject(doc.Subjects))               // не фанфик
+            .Take(10)
+            .Select(doc =>
+            {
+                var shortKey = doc.Key.Replace("/works/", "");
+                var coverUrl = $"https://covers.openlibrary.org/b/id/{doc.CoverId}-M.jpg";
 
-            return new BookSearchResultDto(
-                shortKey,
-                doc.Title,
-                doc.AuthorName?.FirstOrDefault(),
-                coverUrl,
-                doc.FirstPublishYear
-            );
-        }).ToList();
+                return new BookSearchResultDto(
+                    shortKey,
+                    doc.Title,
+                    doc.AuthorName!.FirstOrDefault(),
+                    coverUrl,
+                    doc.FirstPublishYear
+                );
+            })
+            .ToList();
     }
+
+    private static bool HasFanficSubject(List<string>? subjects) =>
+        subjects?.Any(s => FanficSubjects.Any(f => s.Contains(f, StringComparison.OrdinalIgnoreCase))) ?? false;
 
     public async Task<OLBookDetails?> GetByKeyAsync(string olKey, CancellationToken ct = default)
     {
@@ -94,7 +110,9 @@ public class OpenLibraryService : IOpenLibraryService
         [property: JsonPropertyName("title")] string Title,
         [property: JsonPropertyName("author_name")] List<string>? AuthorName,
         [property: JsonPropertyName("cover_i")] int? CoverId,
-        [property: JsonPropertyName("first_publish_year")] int? FirstPublishYear
+        [property: JsonPropertyName("first_publish_year")] int? FirstPublishYear,
+        [property: JsonPropertyName("edition_count")] int? EditionCount,
+        [property: JsonPropertyName("subject")] List<string>? Subjects
     );
 
     private record OLWork(

@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Книга — Bookshelf</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header class="site-header">
+        <a href="discover.html" class="logo">Bookshelf</a>
+        <nav>
+            <a href="search.html" class="nav-link">Поиск</a>
+            <a href="shelf.html" class="nav-link">Полка</a>
+            <a href="profile.html" class="nav-link">Профиль</a>
+            <button id="logout-btn" class="btn-ghost">Выйти</button>
+        </nav>
+    </header>
+
+    <main class="book-page">
+        <div class="book-detail">
+            <aside class="book-sidebar">
+                <img id="cover" class="book-cover-large" src="img/no-cover.svg" alt="">
+                <div id="shelf-controls"></div>
+            </aside>
+
+            <div class="book-main">
+                <h1 id="book-title" class="book-title"></h1>
+                <p id="book-author" class="book-author"></p>
+                <p id="book-year" class="book-year"></p>
+                <p id="book-rating-avg" class="book-rating-avg"></p>
+                <p id="book-desc" class="book-description"></p>
+            </div>
+        </div>
+
+        <section class="reviews-section">
+            <h2>Рецензии</h2>
+            <div id="review-form-container"></div>
+            <div id="reviews-list"></div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <span class="footer-logo">Bookshelf <span class="footer-deco"><span class="deco-char" style="--d:0s">.</span><span class="deco-char" style="--d:0.2s">𖥔</span><span class="deco-char" style="--d:0.4s">݁</span><span class="deco-char" style="--d:0.6s">˖</span><span class="deco-char" style="--d:0.8s">ᯓ</span><span class="deco-char" style="--d:1s">★</span></span></span>
+        <span class="footer-meta">
+            made with ♥ by <a href="https://github.com/nnivis" target="_blank" rel="noopener">@nnivis</a>
+            <span class="footer-dot">·</span>
+            <a href="https://github.com/nnivis" target="_blank" rel="noopener">github</a>
+            <span class="footer-dot">·</span>
+            © 2026
+        </span>
+    </footer>
+
+    <script type="module" src="js/book.js"></script>
+</body>
+</html>

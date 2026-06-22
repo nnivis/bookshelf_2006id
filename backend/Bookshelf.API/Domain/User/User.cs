@@ -7,6 +7,8 @@ public class User
     public string Username { get; set; } = null!;
     public string PasswordHash { get; set; } = null!;
     public string? AvatarUrl { get; set; }
+    public string? Bio { get; set; }
+    public bool IsProfilePublic { get; set; } = true;
     public DateTime CreatedAt { get; set; }
 
     public ICollection<RefreshToken> RefreshTokens { get; set; } = [];

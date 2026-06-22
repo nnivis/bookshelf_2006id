@@ -6,5 +6,6 @@ public record ReviewDto(
     string Username,
     string? AvatarUrl,
     string Text,
-    DateTime CreatedAt
+    DateTime CreatedAt,
+    bool IsProfilePublic
 );

@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Полка — Bookshelf</title>
+    <link rel="stylesheet" href="css/style.css">
+
+    <!-- Three.js через importmap — без npm/сборщика -->
+    <script type="importmap">
+    {
+        "imports": {
+            "three": "https://unpkg.com/three@0.168.0/build/three.module.js",
+            "three/addons/": "https://unpkg.com/three@0.168.0/examples/jsm/"
+        }
+    }
+    </script>
+</head>
+<body>
+    <header class="site-header">
+        <a href="discover.html" class="logo">Bookshelf</a>
+        <nav>
+            <a href="search.html" class="nav-link">Поиск</a>
+            <a href="profile.html" class="nav-link">Профиль</a>
+            <button id="logout-btn" class="btn-ghost">Выйти</button>
+        </nav>
+    </header>
+
+    <main class="shelf-page">
+        <!-- Labels поверх canvas -->
+        <div class="shelf-labels" id="shelf-labels">
+            <div class="shelf-canvas-label" id="label-0"></div>
+            <div class="shelf-canvas-label" id="label-1"></div>
+            <div class="shelf-canvas-label" id="label-2"></div>
+        </div>
+
+        <canvas id="shelf-canvas"></canvas>
+
+        <p class="shelf-empty hidden" id="shelf-empty">
+            Полка пуста — добавьте книги через <a href="search.html">поиск</a>
+        </p>
+    </main>
+
+    <footer class="site-footer">
+        <span class="footer-logo">Bookshelf <span class="footer-deco"><span class="deco-char" style="--d:0s">.</span><span class="deco-char" style="--d:0.2s">𖥔</span><span class="deco-char" style="--d:0.4s">݁</span><span class="deco-char" style="--d:0.6s">˖</span><span class="deco-char" style="--d:0.8s">ᯓ</span><span class="deco-char" style="--d:1s">★</span></span></span>
+        <span class="footer-meta">
+            made with ♥ by <a href="https://github.com/nnivis" target="_blank" rel="noopener">@nnivis</a>
+            <span class="footer-dot">·</span>
+            <a href="https://github.com/nnivis" target="_blank" rel="noopener">github</a>
+            <span class="footer-dot">·</span>
+            © 2026
+        </span>
+    </footer>
+
+    <script type="module" src="js/shelf.js"></script>
+</body>
+</html>

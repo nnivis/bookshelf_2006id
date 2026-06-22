@@ -13,6 +13,7 @@ appsettings.*.json
 
 # Uploads
 backend/Bookshelf.API/wwwroot/uploads/
+backend/Bookshelf.API/wwwroot/avatars/
 
 # IDE
 .idea/

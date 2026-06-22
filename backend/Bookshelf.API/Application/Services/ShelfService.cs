@@ -82,7 +82,8 @@ public class ShelfService : IShelfService
     private static UserBookDto ToDto(UserBook ub) => new(
         ub.Id,
         new BookDto(ub.Book.Id, ub.Book.Title, ub.Book.AuthorName, ub.Book.CoverUrl,
-                    ub.Book.Description, ub.Book.Year, ub.Book.Genres, ub.Book.IsCustom, ub.Book.OpenLibraryKey),
+                    ub.Book.Description, ub.Book.Year, ub.Book.Genres, ub.Book.IsCustom,
+                    ub.Book.OpenLibraryKey, null, 0),
         ub.Status,
         ub.Rating,
         ub.CreatedAt

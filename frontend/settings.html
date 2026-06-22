@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Настройки — Bookshelf</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header class="site-header">
+        <a href="discover.html" class="logo">Bookshelf</a>
+        <nav>
+            <a href="search.html" class="nav-link">Поиск</a>
+            <a href="shelf.html" class="nav-link">Полка</a>
+            <a href="profile.html" class="nav-link">Профиль</a>
+            <button id="logout-btn" class="btn-ghost">Выйти</button>
+        </nav>
+    </header>
+
+    <main class="settings-page">
+        <h1 class="settings-title">Настройки</h1>
+
+        <section class="settings-section">
+            <h2>Имя пользователя</h2>
+            <form id="username-form">
+                <div class="field">
+                    <label for="new-username">Новое имя</label>
+                    <input type="text" id="new-username" required minlength="3">
+                </div>
+                <p class="error-message hidden" id="username-error"></p>
+                <p class="success-message hidden" id="username-success">Имя изменено</p>
+                <button type="submit" class="btn-primary">Сохранить</button>
+            </form>
+        </section>
+
+        <section class="settings-section">
+            <h2>Аватар</h2>
+            <div class="avatar-upload-area">
+                <div id="avatar-preview" class="profile-avatar settings-avatar-preview"></div>
+                <div class="avatar-upload-controls">
+                    <label for="avatar-file" class="btn-ghost avatar-file-label">Выбрать файл</label>
+                    <input type="file" id="avatar-file" accept="image/jpeg,image/png,image/gif,image/webp" class="hidden">
+                    <p class="avatar-hint">JPG, PNG, GIF, WEBP — максимум 5 МБ</p>
+                    <button id="upload-avatar-btn" class="btn-primary hidden">Загрузить</button>
+                    <button id="remove-avatar-btn" class="btn-ghost">Удалить аватар</button>
+                </div>
+            </div>
+            <p class="error-message hidden" id="avatar-error"></p>
+            <p class="success-message hidden" id="avatar-success">Аватар обновлён</p>
+        </section>
+
+        <section class="settings-section">
+            <h2>О себе</h2>
+            <form id="bio-form">
+                <div class="field">
+                    <label for="bio">Биография</label>
+                    <textarea id="bio" rows="3" maxlength="300" placeholder="Расскажи о себе..."></textarea>
+                </div>
+                <p class="error-message hidden" id="bio-error"></p>
+                <p class="success-message hidden" id="bio-success">Профиль обновлён</p>
+                <button type="submit" class="btn-primary">Сохранить</button>
+            </form>
+        </section>
+
+        <section class="settings-section">
+            <h2>Пароль</h2>
+            <form id="password-form">
+                <div class="field">
+                    <label for="current-password">Текущий пароль</label>
+                    <input type="password" id="current-password" required autocomplete="current-password">
+                </div>
+                <div class="field">
+                    <label for="new-password">Новый пароль</label>
+                    <input type="password" id="new-password" required minlength="8" autocomplete="new-password">
+                </div>
+                <div class="field">
+                    <label for="confirm-password">Повторите пароль</label>
+                    <input type="password" id="confirm-password" required autocomplete="new-password">
+                </div>
+                <p class="error-message hidden" id="password-error"></p>
+                <p class="success-message hidden" id="password-success">Пароль изменён</p>
+                <button type="submit" class="btn-primary">Изменить пароль</button>
+            </form>
+        </section>
+
+        <section class="settings-section">
+            <h2>Приватность</h2>
+            <div class="danger-item">
+                <div>
+                    <p class="danger-title">Публичный профиль</p>
+                    <p class="danger-desc">Другие пользователи смогут перейти на ваш профиль из рецензий</p>
+                </div>
+                <button id="privacy-toggle-btn" class="btn-ghost">—</button>
+            </div>
+        </section>
+
+        <section class="settings-section settings-section--danger">
+            <h2>Опасная зона</h2>
+            <div class="danger-actions">
+                <div class="danger-item">
+                    <div>
+                        <p class="danger-title">Выйти со всех устройств</p>
+                        <p class="danger-desc">Все активные сессии будут завершены</p>
+                    </div>
+                    <button id="logout-all-btn" class="btn-ghost">Выйти везде</button>
+                </div>
+                <div class="danger-item">
+                    <div>
+                        <p class="danger-title">Удалить аккаунт</p>
+                        <p class="danger-desc">Все данные будут удалены без возможности восстановления</p>
+                    </div>
+                    <button id="delete-account-btn" class="btn-danger">Удалить</button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <span class="footer-logo">Bookshelf <span class="footer-deco"><span class="deco-char" style="--d:0s">.</span><span class="deco-char" style="--d:0.2s">𖥔</span><span class="deco-char" style="--d:0.4s">݁</span><span class="deco-char" style="--d:0.6s">˖</span><span class="deco-char" style="--d:0.8s">ᯓ</span><span class="deco-char" style="--d:1s">★</span></span></span>
+        <span class="footer-meta">
+            made with ♥ by <a href="https://github.com/nnivis" target="_blank" rel="noopener">@nnivis</a>
+            <span class="footer-dot">·</span>
+            <a href="https://github.com/nnivis" target="_blank" rel="noopener">github</a>
+            <span class="footer-dot">·</span>
+            © 2026
+        </span>
+    </footer>
+
+    <script type="module" src="js/settings.js"></script>
+</body>
+</html>

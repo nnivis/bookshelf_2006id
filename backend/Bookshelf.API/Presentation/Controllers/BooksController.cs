@@ -54,7 +54,7 @@ public class BooksController : ControllerBase
             .AsNoTracking()
             .Include(r => r.User)
             .Where(r => r.BookId == id)
-            .Select(r => new ReviewDto(r.Id, r.BookId, r.User.Username, r.User.AvatarUrl, r.Text, r.CreatedAt))
+            .Select(r => new ReviewDto(r.Id, r.BookId, r.User.Username, r.User.AvatarUrl, r.Text, r.CreatedAt, r.User.IsProfilePublic))
             .ToListAsync(ct);
 
         return Ok(reviews);

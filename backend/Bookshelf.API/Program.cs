@@ -61,7 +61,7 @@ public class Program
         builder.Services.AddCors(options =>
         {
             options.AddPolicy("Frontend", policy => policy
-                .WithOrigins("http://localhost:5500", "http://127.0.0.1:5500")
+                .WithOrigins("http://localhost:5500", "http://127.0.0.1:5500", "http://localhost:63342")
                 .AllowAnyMethod()
                 .AllowAnyHeader());
         });
@@ -96,6 +96,7 @@ public class Program
 
         app.UseMiddleware<ExceptionMiddleware>();
         app.UseCors("Frontend");
+        app.UseStaticFiles();
         app.UseRateLimiter();
         app.UseAuthentication();
         app.UseAuthorization();

@@ -34,7 +34,7 @@ public class ReviewService : IReviewService
         _db.Reviews.Add(review);
         await _db.SaveChangesAsync(ct);
 
-        return new ReviewDto(review.Id, review.BookId, user.Username, user.AvatarUrl, review.Text, review.CreatedAt);
+        return new ReviewDto(review.Id, review.BookId, user.Username, user.AvatarUrl, review.Text, review.CreatedAt, user.IsProfilePublic);
     }
 
     public async Task<ReviewDto> UpdateAsync(Guid reviewId, Guid userId, string text, CancellationToken ct = default)
@@ -51,7 +51,7 @@ public class ReviewService : IReviewService
 
         await _db.SaveChangesAsync(ct);
 
-        return new ReviewDto(review.Id, review.BookId, review.User.Username, review.User.AvatarUrl, review.Text, review.CreatedAt);
+        return new ReviewDto(review.Id, review.BookId, review.User.Username, review.User.AvatarUrl, review.Text, review.CreatedAt, review.User.IsProfilePublic);
     }
 
     public async Task DeleteAsync(Guid reviewId, Guid userId, CancellationToken ct = default)

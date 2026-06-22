@@ -29,7 +29,7 @@ public class BookService : IBookService
             .FirstOrDefaultAsync(b => b.OpenLibraryKey == fullKey, ct);
 
         if (cached is not null)
-            return ToDto(cached);
+            return await ToDtoAsync(cached, ct);
 
         var details = await _ol.GetByKeyAsync(olKey, ct);
         if (details is null) return null;
@@ -51,14 +51,14 @@ public class BookService : IBookService
         _db.Books.Add(book);
         await _db.SaveChangesAsync(ct);
 
-        return ToDto(book);
+        return await ToDtoAsync(book, ct);
     }
 
     public async Task<BookDto?> GetByIdAsync(Guid id, CancellationToken ct = default)
     {
         var book = await _db.Books.AsNoTracking()
             .FirstOrDefaultAsync(b => b.Id == id, ct);
-        return book is null ? null : ToDto(book);
+        return book is null ? null : await ToDtoAsync(book, ct);
     }
 
     public async Task<BookDto> CreateCustomAsync(Guid userId, CreateCustomBookRequest request, CancellationToken ct = default)
@@ -79,7 +79,7 @@ public class BookService : IBookService
 
         _db.Books.Add(book);
         await _db.SaveChangesAsync(ct);
-        return ToDto(book);
+        return await ToDtoAsync(book, ct);
     }
 
     public async Task<BookDto> UpdateCustomAsync(Guid bookId, Guid userId, CreateCustomBookRequest request, CancellationToken ct = default)
@@ -95,7 +95,7 @@ public class BookService : IBookService
         book.CoverUrl = request.CoverUrl;
 
         await _db.SaveChangesAsync(ct);
-        return ToDto(book);
+        return await ToDtoAsync(book, ct);
     }
 
     public async Task DeleteCustomAsync(Guid bookId, Guid userId, CancellationToken ct = default)
@@ -108,7 +108,21 @@ public class BookService : IBookService
         await _db.SaveChangesAsync(ct);
     }
 
-    private static BookDto ToDto(Book b) => new(
-        b.Id, b.Title, b.AuthorName, b.CoverUrl, b.Description, b.Year, b.Genres, b.IsCustom, b.OpenLibraryKey
-    );
+    private async Task<BookDto> ToDtoAsync(Book b, CancellationToken ct)
+    {
+        var ratings = await _db.UserBooks
+            .Where(ub => ub.BookId == b.Id && ub.Rating != null)
+            .Select(ub => ub.Rating!.Value)
+            .ToListAsync(ct);
+
+        var averageRating = ratings.Count > 0
+            ? Math.Round(ratings.Average(), 1)
+            : (double?)null;
+
+        return new BookDto(
+            b.Id, b.Title, b.AuthorName, b.CoverUrl, b.Description,
+            b.Year, b.Genres, b.IsCustom, b.OpenLibraryKey,
+            averageRating, ratings.Count
+        );
+    }
 }

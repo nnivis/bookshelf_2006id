@@ -2,7 +2,7 @@
 
 🇷🇺 [Читать на русском](README.ru.md)
 
-A personal book tracker with a 3D shelf built in Three.js. Search books via Open Library, rate and review them, manage your reading list, and view your collection as an interactive 3D scene.
+A book tracking web app with an interactive 3D shelf built in Three.js. Search books via Open Library, rate and review them, manage your reading list, and view your collection as a 3D scene.
 
 ---
 
